@@ -158,8 +158,6 @@
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
- <resources>
-  <include location="../../../Desktop/resources.qrc"/>
- </resources>
+ <resources/>
  <connections/>
 </ui>
