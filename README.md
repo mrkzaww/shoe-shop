@@ -190,3 +190,8 @@ docker compose port db 5432
 Не выполнять `docker compose down -v`, `docker volume rm` или `docker volume prune`:
 эти команды могут удалить данные PostgreSQL. Именованный том не заменяет
 отдельную резервную копию.
+
+
+## Windows-сборка через PyInstaller
+
+Сборка выполняется в Windows в виртуальном окружении Python 3.10. Установите зависимости командой `python -m pip install -r requirements.txt`, затем выполните `python -m PyInstaller --noconfirm --clean ShoeStore.spec`. Результат режима onedir находится в `dist/ShoeStore/`; переносить отдельно только EXE нельзя. Каталоги `resources/` и `ui/` включены в spec-файл. Внешний `config.ini` хранится рядом с EXE и не встраивается в сборку. Полная инструкция — `INSTALL.md`.
