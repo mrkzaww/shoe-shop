@@ -21,3 +21,12 @@ def external_config_path() -> Path:
     if getattr(sys, "frozen", False):
         return Path(sys.executable).resolve().parent / "config.ini"
     return Path(__file__).resolve().parent / "config.ini"
+
+def product_image_path(value: str) -> Path:
+    """Разрешает путь картинки из БД: имя файла лежит в resources/."""
+    candidate = Path(value)
+    if candidate.is_absolute():
+        return candidate
+    if candidate.parts and candidate.parts[0].lower() == "resources":
+        return resource_path(str(candidate))
+    return resource_path(str(Path("resources") / candidate))
