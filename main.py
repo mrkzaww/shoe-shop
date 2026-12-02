@@ -13,6 +13,7 @@ import psycopg2
 import random
 from psycopg2 import sql
 from db_config import DB_CONFIG
+from paths import resource_path
 
 # --- Константы ---
 RESOURCES = "resources"
@@ -430,7 +431,7 @@ class OrdersViewWindow(QMainWindow):
         self.is_admin = is_admin
 
         # Загружаем интерфейс из ui/view_orders.ui
-        uic.loadUi("ui/view_orders.ui", self)
+        uic.loadUi(str(resource_path("ui/view_orders.ui")), self)
         self.setWindowTitle("Просмотр заказов")
 
         self.orders = fetch_all_orders()
@@ -633,7 +634,7 @@ class LoginWindow(QMainWindow):
     def __init__(self, app):
         super().__init__()
         self.app = app
-        uic.loadUi("ui/login_form.ui", self)
+        uic.loadUi(str(resource_path("ui/login_form.ui")), self)
         self.setWindowTitle("Вход в систему")
         if os.path.exists(ICON_PATH):
             self.setWindowIcon(QIcon(ICON_PATH))
@@ -671,7 +672,7 @@ class MainWindow(QMainWindow):
     def __init__(self, app):
         super().__init__()
         self.app = app
-        uic.loadUi("ui/Main.ui", self)
+        uic.loadUi(str(resource_path("ui/Main.ui")), self)
         self.setWindowTitle("Обувь — Каталог товаров")
         if os.path.exists(ICON_PATH):
             self.setWindowIcon(QIcon(ICON_PATH))
@@ -736,7 +737,7 @@ class MainWindow(QMainWindow):
         idx = max(0, min(self.current_index, len(self.products) - 1))
         prod = self.products[idx]
         img_path = prod.get("image_path") or PLACEHOLDER_PATH
-        pixmap = QPixmap(img_path)
+        pixmap = QPixmap(resource_path(img_path))
         if pixmap.isNull():
             pixmap = QPixmap(PLACEHOLDER_PATH)
         try:
@@ -873,7 +874,7 @@ class ProductForm(QDialog):
         super().__init__()
         self.app = app
         self.product_id = product_id
-        uic.loadUi("ui/product_form.ui", self)
+        uic.loadUi(str(resource_path("ui/product_form.ui")), self)
         title = "Добавление товара" if product_id is None else "Редактирование товара"
         self.setWindowTitle(title)
         if os.path.exists(ICON_PATH):
@@ -952,7 +953,7 @@ class ProductForm(QDialog):
         self.setFont(QFont("Times New Roman", 14))
 
     def display_image(self):
-        pixmap = QPixmap(self.image_path)
+        pixmap = QPixmap(resource_path(self.image_path))
         if pixmap.isNull():
             pixmap = QPixmap(PLACEHOLDER_PATH)
         try:
@@ -1033,7 +1034,7 @@ class OrderForm(QDialog):
         super().__init__()
         self.app = app
         self.order_id = order_id
-        uic.loadUi("ui/order_form.ui", self)
+        uic.loadUi(str(resource_path("ui/order_form.ui")), self)
         title = "Новый заказ" if order_id is None else "Редактирование заказа"
         self.setWindowTitle(title)
         if os.path.exists(ICON_PATH):
