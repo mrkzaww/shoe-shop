@@ -737,7 +737,7 @@ class MainWindow(QMainWindow):
         idx = max(0, min(self.current_index, len(self.products) - 1))
         prod = self.products[idx]
         img_path = prod.get("image_path") or PLACEHOLDER_PATH
-        pixmap = QPixmap(product_image_path(img_path))
+        pixmap = QPixmap(str(product_image_path(img_path)))
         if pixmap.isNull():
             pixmap = QPixmap(PLACEHOLDER_PATH)
         try:
@@ -953,7 +953,7 @@ class ProductForm(QDialog):
         self.setFont(QFont("Times New Roman", 14))
 
     def display_image(self):
-        pixmap = QPixmap(resource_path(self.image_path))
+        pixmap = QPixmap(str(resource_path(self.image_path)))
         if pixmap.isNull():
             pixmap = QPixmap(PLACEHOLDER_PATH)
         try:
