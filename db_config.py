@@ -1,12 +1,12 @@
 import configparser
-import os
+from paths import external_config_path
 
-CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.ini")
+CONFIG_PATH = external_config_path()
 
 
 def load_db_config():
     parser = configparser.ConfigParser()
-    if not os.path.exists(CONFIG_PATH):
+    if not CONFIG_PATH.exists():
         raise FileNotFoundError(
             f"Не найден файл конфигурации {CONFIG_PATH}. "
             "Скопируйте config.ini.example в config.ini и укажите параметры подключения."
