@@ -13,7 +13,7 @@ import psycopg2
 import random
 from psycopg2 import sql
 from db_config import DB_CONFIG
-from paths import resource_path
+from paths import resource_path, product_image_path
 
 # --- Константы ---
 RESOURCES = "resources"
@@ -737,7 +737,7 @@ class MainWindow(QMainWindow):
         idx = max(0, min(self.current_index, len(self.products) - 1))
         prod = self.products[idx]
         img_path = prod.get("image_path") or PLACEHOLDER_PATH
-        pixmap = QPixmap(resource_path(img_path))
+        pixmap = QPixmap(product_image_path(img_path))
         if pixmap.isNull():
             pixmap = QPixmap(PLACEHOLDER_PATH)
         try:
